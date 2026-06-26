@@ -11,9 +11,11 @@ from app.middleware.tenant_middleware import TenantMiddleware
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Ensure upload directories exist
-    for subdir in ["properties", "leases", "tenants"]:
-        os.makedirs(os.path.join(settings.UPLOAD_DIR, subdir), exist_ok=True)
+    try:
+        for subdir in ["properties", "leases", "tenants"]:
+            os.makedirs(os.path.join(settings.UPLOAD_DIR, subdir), exist_ok=True)
+    except OSError:
+        pass  # read-only filesystem in serverless — uploads disabled
     yield
 
 
