@@ -10,11 +10,11 @@ class Settings(BaseSettings):
     APP_ENV: str = "development"
     DEBUG: bool = False
 
-    # Database
-    DATABASE_URL: str = "postgresql+asyncpg://user:password@localhost/propertypro"
+    # Database — REQUIRED: set DATABASE_URL in Vercel environment variables
+    DATABASE_URL: str
 
-    # JWT
-    SECRET_KEY: str = "change-this-secret-key-in-production"
+    # JWT — REQUIRED: set SECRET_KEY in Vercel environment variables
+    SECRET_KEY: str
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 15
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
